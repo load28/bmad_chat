@@ -1,0 +1,99 @@
+# generated: 2026-01-28
+# project: chat_app
+# project_key: chat_app
+# tracking_system: file-system
+# story_location: _bmad-output/implementation-artifacts
+
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+#
+# Epic Status Transitions:
+#   - backlog → in-progress: Automatically when first story is created (via create-story)
+#   - in-progress → done: Manually when all stories reach 'done' status
+#
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created in stories folder
+#   - in-progress: Developer actively working on implementation
+#   - review: Ready for code review (via Dev's code-review workflow)
+#   - done: Story completed
+#
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+#
+# WORKFLOW NOTES:
+# ===============
+# - Epic transitions to 'in-progress' automatically when first story is created
+# - Stories can be worked in parallel if team capacity allows
+# - SM typically creates next story after previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
+
+generated: 2026-01-28
+project: chat_app
+project_key: chat_app
+tracking_system: file-system
+story_location: _bmad-output/implementation-artifacts
+
+development_status:
+  # ============================================
+  # Epic 1: 프로젝트 기반 및 인증 시스템
+  # ============================================
+  epic-1: done
+  1-1-project-initialization: done
+  1-2-signup: done
+  1-3-login-logout-auth-protection: done
+  1-4-profile-management: done
+  epic-1-retrospective: optional
+
+  # ============================================
+  # Epic 2: 피플 레이어 및 프레즌스
+  # ============================================
+  epic-2: done
+  2-1-people-layer-ui-member-list: done
+  2-2-favorites: done
+  2-3-recent-chat-auto-sort: done
+  2-4-realtime-presence: done
+  2-5-dm-start-from-people-layer: done
+  epic-2-retrospective: optional
+
+  # ============================================
+  # Epic 3: 다이렉트 메시지
+  # ============================================
+  epic-3: done
+  3-1-realtime-dm-send-receive: done
+  3-2-dm-history-pagination: done
+  3-3-message-edit-delete: done
+  3-4-markdown-support: done
+  epic-3-retrospective: optional
+
+  # ============================================
+  # Epic 4: 채널 시스템
+  # ============================================
+  epic-4: done
+  4-1-channel-create-settings: done
+  4-2-channel-join-leave: done
+  4-3-channel-realtime-message: done
+  4-4-channel-member-invite: done
+  epic-4-retrospective: optional
+
+  # ============================================
+  # Epic 5: 퀵 액션 런처
+  # ============================================
+  epic-5: done
+  5-1-quick-action-launcher-ui: done
+  5-2-member-search-dm: done
+  5-3-channel-search-navigate: done
+  epic-5-retrospective: optional
+
+  # ============================================
+  # Epic 6: 온보딩 시스템
+  # ============================================
+  epic-6: done
+  6-1-invite-link-generation: done
+  6-2-invite-signup-auto-join: done
+  epic-6-retrospective: optional

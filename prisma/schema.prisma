@@ -1,0 +1,135 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// User & Authentication
+// ============================================
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  nickname  String
+  avatarUrl String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  messages  Message[]
+  roomUsers RoomUser[]
+  favorites Favorite[]
+  presence  Presence?
+}
+
+// ============================================
+// Rooms (Channels & DMs)
+// ============================================
+
+model Room {
+  id          String   @id @default(cuid())
+  name        String?
+  description String?
+  type        RoomType @default(CHANNEL)
+  createdBy   String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  messages  Message[]
+  roomUsers RoomUser[]
+}
+
+enum RoomType {
+  DM
+  CHANNEL
+}
+
+model RoomUser {
+  id       String   @id @default(cuid())
+  userId   String
+  roomId   String
+  role     Role     @default(MEMBER)
+  joinedAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  room Room @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, roomId])
+  @@index([roomId])
+}
+
+enum Role {
+  OWNER
+  ADMIN
+  MEMBER
+}
+
+// ============================================
+// Messages
+// ============================================
+
+model Message {
+  id        String    @id @default(cuid())
+  content   String
+  roomId    String
+  userId    String
+  editedAt  DateTime?
+  deletedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  room Room @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([roomId, createdAt])
+}
+
+// ============================================
+// People Layer Features
+// ============================================
+
+model Favorite {
+  id             String   @id @default(cuid())
+  userId         String
+  favoriteUserId String
+  createdAt      DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, favoriteUserId])
+}
+
+model Presence {
+  id       String   @id @default(cuid())
+  userId   String   @unique
+  status   Status   @default(OFFLINE)
+  lastSeen DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+enum Status {
+  ONLINE
+  AWAY
+  OFFLINE
+}
+
+// ============================================
+// Onboarding & Invitations
+// ============================================
+
+model Invitation {
+  id        String    @id @default(cuid())
+  email     String
+  token     String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdBy String
+  createdAt DateTime  @default(now())
+}
